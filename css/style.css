@@ -1,0 +1,512 @@
+/* ========================================
+   PARRILLADA EL ANTIGUO 811
+   Estilos Personalizados
+   ======================================== */
+
+/* ========================================
+   FUENTES
+   ======================================== */
+body {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.font-bebas {
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 2px;
+}
+
+.font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ========================================
+   SCROLL SUAVE
+   ======================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Ajuste para scroll con navbar fijo */
+html {
+    scroll-padding-top: 80px;
+}
+
+/* ========================================
+   NAVBAR
+   ======================================== */
+#navbar {
+    transition: transform 0.3s ease-in-out, background-color 0.3s ease;
+}
+
+/* Navbar oculto al hacer scroll hacia abajo */
+#navbar.hidden {
+    transform: translateY(-100%);
+}
+
+/* Navbar visible al hacer scroll hacia arriba */
+#navbar.visible {
+    transform: translateY(0);
+}
+
+/* Enlaces del navbar */
+.nav-link {
+    position: relative;
+}
+
+.nav-link:not(.bg-red-600)::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #dc2626;
+    transition: width 0.3s ease;
+}
+
+.nav-link:not(.bg-red-600):hover::after,
+.nav-link:not(.bg-red-600).active::after {
+    width: 100%;
+}
+
+/* Indicador de sección activa */
+.nav-link.active {
+    color: #dc2626;
+}
+
+/* Menú móvil */
+#mobileMenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+}
+
+#mobileMenu.show {
+    max-height: 500px;
+}
+
+/* Animación para items del menú móvil */
+.mobile-nav-link {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: slideInLeft 0.3s ease forwards;
+}
+
+#mobileMenu.show .mobile-nav-link:nth-child(1) { animation-delay: 0.05s; }
+#mobileMenu.show .mobile-nav-link:nth-child(2) { animation-delay: 0.1s; }
+#mobileMenu.show .mobile-nav-link:nth-child(3) { animation-delay: 0.15s; }
+#mobileMenu.show .mobile-nav-link:nth-child(4) { animation-delay: 0.2s; }
+#mobileMenu.show .mobile-nav-link:nth-child(5) { animation-delay: 0.25s; }
+#mobileMenu.show .mobile-nav-link:nth-child(6) { animation-delay: 0.3s; }
+#mobileMenu.show .mobile-nav-link:nth-child(7) { animation-delay: 0.35s; }
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Backdrop blur para navbar */
+#navbar {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   ======================================== */
+#whatsappFloat {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: slideInUp 0.5s ease-out 1s both, breathe 2s ease-in-out infinite;
+}
+
+#whatsappFloat svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+#whatsappFloat:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(37, 211, 102, 0.7);
+}
+
+/* Pulso animado */
+#whatsappFloat::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background-color: #25D366;
+    border-radius: 50%;
+    animation: pulse 2s ease-out infinite;
+    z-index: -1;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Tooltip */
+.whatsapp-tooltip {
+    position: absolute;
+    right: 75px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #1c1c1c;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#whatsappFloat:hover .whatsapp-tooltip {
+    opacity: 1;
+}
+
+/* Triángulo del tooltip */
+.whatsapp-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 8px 0 8px 8px;
+    border-color: transparent transparent transparent #1c1c1c;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes breathe {
+    0%, 100% {
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+    }
+    50% {
+        box-shadow: 0 4px 25px rgba(37, 211, 102, 0.8), 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .whatsapp-tooltip {
+        display: none;
+    }
+    
+    #whatsappFloat {
+        width: 56px;
+        height: 56px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    #whatsappFloat svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* ========================================
+   ANIMACIONES DE ENTRADA
+   ======================================== */
+
+/* Fade In para Hero */
+.fade-in {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade In al hacer scroll */
+.scroll-fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   ESTILOS PERSONALIZADOS DE BOTONES
+   ======================================== */
+button,
+a[class*="bg-red"],
+a[class*="bg-green"],
+a[class*="bg-gradient"] {
+    position: relative;
+    overflow: hidden;
+}
+
+button::before,
+a[class*="bg-red"]::before,
+a[class*="bg-green"]::before,
+a[class*="bg-gradient"]::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before,
+a[class*="bg-red"]:hover::before,
+a[class*="bg-green"]:hover::before,
+a[class*="bg-gradient"]:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========================================
+   EFECTOS DE IMAGEN
+   ======================================== */
+img {
+    transition: transform 0.3s ease-in-out;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   INPUTS Y FORMULARIO
+   ======================================== */
+input:focus,
+select:focus,
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3);
+}
+
+/* Placeholder para inputs */
+input::placeholder {
+    color: #9ca3af;
+}
+
+/* Estilo para select en navegadores webkit */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+}
+
+/* ========================================
+   EFECTOS DE TARJETAS
+   ======================================== */
+.hover\:bg-neutral-700:hover {
+    box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   SCROLLBAR PERSONALIZADO
+   ======================================== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1c1c1c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #dc2626;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b91c1c;
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+/* Para dispositivos móviles pequeños */
+@media (max-width: 640px) {
+    .text-5xl {
+        font-size: 2.5rem;
+    }
+    
+    .text-7xl {
+        font-size: 3.5rem;
+    }
+    
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    #hero p {
+        font-size: 1.1rem;
+    }
+}
+
+/* ========================================
+   OVERLAY PARA HERO
+   ======================================== */
+#hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, #1c1c1c);
+    z-index: 1;
+}
+
+/* ========================================
+   EFECTOS ESPECIALES
+   ======================================== */
+
+/* Brillo en títulos principales */
+.text-red-600 {
+    text-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+}
+
+/* Animación de bounce para flecha */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) translateX(-50%);
+    }
+    50% {
+        transform: translateY(-10px) translateX(-50%);
+    }
+}
+
+/* ========================================
+   UTILIDADES ADICIONALES
+   ======================================== */
+
+/* Espaciado suave entre secciones */
+section {
+    position: relative;
+}
+
+/* Transiciones globales suaves */
+* {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Desactivar transiciones en transforms y opacity (ya están definidas) */
+.scroll-fade,
+img,
+button,
+a {
+    transition-property: all;
+}
+
+/* ========================================
+   LOADING STATE (opcional)
+   ======================================== */
+.loading {
+    pointer-events: none;
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.loading::after {
+    content: '...';
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0%, 20% { content: '.'; }
+    40% { content: '..'; }
+    60%, 100% { content: '...'; }
+}
+
+/* ========================================
+   ACCESIBILIDAD
+   ======================================== */
+a:focus,
+button:focus {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+}
+
+/* ========================================
+   ANIMACIÓN PARA MENSAJE DE CONFIRMACIÓN
+   ======================================== */
+#mensajeConfirmacion {
+    animation: slideInDown 0.5s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
